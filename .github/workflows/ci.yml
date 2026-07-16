@@ -22,5 +22,5 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: Execute fixture suite
-        working-directory: fixtures/ci-doctor-fixtures
+        working-directory: .
         run: npm test
