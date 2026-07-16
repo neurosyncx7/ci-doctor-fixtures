@@ -6,3 +6,7 @@ test('normalizes numeric statuses returned by a third-party provider', () => {
   assert.equal(statusLabel({ provider: 'legacy-monitor', status: 503 }), '503');
 });
 
+test('normalizes a zero status without treating it as absent', () => {
+  assert.equal(statusLabel({ provider: 'legacy-monitor', status: 0 }), '0');
+});
+
