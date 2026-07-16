@@ -32,3 +32,10 @@ test('keeps the latest search result when an older request finishes last', async
   assert.deepEqual(session.latestResult, { query: 'fresh query', ids: ['new'] });
 });
 
+test('keeps the first result when it is also the latest request', async () => {
+  const session = new SearchSession();
+  const result = await session.search('only query', async (query) => ({ query, ids: ['only'] }));
+  assert.deepEqual(result, { query: 'only query', ids: ['only'] });
+  assert.deepEqual(session.latestResult, result);
+});
+
