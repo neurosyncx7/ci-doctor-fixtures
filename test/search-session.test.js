@@ -27,8 +27,7 @@ test('keeps the latest search result when an older request finishes last', async
   await latestRequest;
 
   pending.get('legacy query').resolve({ query: 'legacy query', ids: ['old'] });
-  await oldRequest;
+  assert.deepEqual(await oldRequest, { query: 'legacy query', ids: ['old'] });
 
   assert.deepEqual(session.latestResult, { query: 'fresh query', ids: ['new'] });
 });
-
