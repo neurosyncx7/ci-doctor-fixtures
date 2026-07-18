@@ -4,5 +4,5 @@ const { statusLabel } = require('../src/status-label');
 
 test('normalizes numeric statuses returned by a third-party provider', () => {
   assert.equal(statusLabel({ provider: 'legacy-monitor', status: 503 }), '503');
+  assert.equal(statusLabel({ provider: 'modern-monitor', status: 'HEALTHY' }), 'healthy');
 });
-

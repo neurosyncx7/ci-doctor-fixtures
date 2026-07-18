@@ -1,6 +1,6 @@
 function profileLabel(user) {
-  return user.displayName.trim();
+  const displayName = user.displayName?.trim();
+  return displayName || 'Anonymous';
 }
 
 module.exports = { profileLabel };
-
