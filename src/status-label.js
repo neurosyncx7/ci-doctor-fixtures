@@ -1,6 +1,5 @@
 function statusLabel(event) {
-  return event.status.toLowerCase();
+  return String(event.status).toLowerCase();
 }
 
 module.exports = { statusLabel };
-
