@@ -32,3 +32,24 @@ test('keeps the latest search result when an older request finishes last', async
   assert.deepEqual(session.latestResult, { query: 'fresh query', ids: ['new'] });
 });
 
+test('keeps the newest result across multiple overlapping requests', async () => {
+  const pending = new Map();
+  const fetchResults = (query) => {
+    const request = deferred();
+    pending.set(query, request);
+    return request.promise;
+  };
+
+  const session = new SearchSession();
+  const firstRequest = session.search('first', fetchResults);
+  const secondRequest = session.search('second', fetchResults);
+  const thirdRequest = session.search('third', fetchResults);
+
+  pending.get('third').resolve({ query: 'third' });
+  await session.search('fourth', async () => ({ query: 'fourth' }));
+  pending.get('first').resolve({ query: 'first' });
+  pending.get('second').resolve({ query: 'second' });
+  await Promise.all([firstRequest, secondRequest, thirdRequest]);
+
+  assert.deepEqual(session.latestResult, { query: 'fourth' });
+});
