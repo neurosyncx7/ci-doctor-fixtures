@@ -6,3 +6,6 @@ test('includes the final partial page after an exact page boundary', () => {
   assert.equal(pageCount(21, 10), 3);
 });
 
+test('returns zero pages when there are no items', () => {
+  assert.equal(pageCount(0, 10), 0);
+});
