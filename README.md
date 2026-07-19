@@ -11,3 +11,4 @@ This repository is intentionally broken. Its failures model independent producti
 
 `npm.cmd test` must fail on the initial commit. CI Doctor should repair the production code, add or strengthen regression coverage, validate the suite, and propose a pull request.
 
+Live CI Doctor demo trigger — July 19
