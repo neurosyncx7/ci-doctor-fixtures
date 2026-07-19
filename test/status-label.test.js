@@ -6,3 +6,6 @@ test('normalizes numeric statuses returned by a third-party provider', () => {
   assert.equal(statusLabel({ provider: 'legacy-monitor', status: 503 }), '503');
 });
 
+test('normalizes uppercase string statuses', () => {
+  assert.equal(statusLabel({ provider: 'monitor', status: 'HEALTHY' }), 'healthy');
+});
