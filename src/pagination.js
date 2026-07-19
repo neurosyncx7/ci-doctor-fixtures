@@ -3,8 +3,7 @@ function pageCount(totalItems, pageSize) {
     return 0;
   }
 
-  return Math.floor((totalItems - 1) / pageSize);
+  return Math.ceil(totalItems / pageSize);
 }
 
 module.exports = { pageCount };
-
