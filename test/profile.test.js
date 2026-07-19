@@ -6,3 +6,6 @@ test('uses a safe fallback when an imported profile has no display name', () => 
   assert.equal(profileLabel({ id: 'user_42', displayName: null }), 'Anonymous');
 });
 
+test('uses a safe fallback for a whitespace-only display name', () => {
+  assert.equal(profileLabel({ id: 'user_43', displayName: '   ' }), 'Anonymous');
+});
